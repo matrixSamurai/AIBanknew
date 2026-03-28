@@ -4,18 +4,9 @@ import { Search, ChevronDown, ChevronUp, Sparkles, Send, Building2, Users, Brief
 import { GoogleGenAI } from '@google/genai';
 import { Country, State } from 'country-state-city';
 
-/** Lazy init — @google/genai throws at construction if apiKey is missing, which was crashing the whole app on load. */
-let geminiClient: GoogleGenAI | null | undefined;
-function getGeminiClient(): GoogleGenAI | null {
-  if (geminiClient !== undefined) return geminiClient;
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    geminiClient = null;
-    return null;
-  }
-  geminiClient = new GoogleGenAI({ apiKey: key });
-  return geminiClient;
-}
+const ai = process.env.GEMINI_API_KEY
+  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  : null;
 
 export default function FindLeads({ type = 'companies' }: { type?: 'companies' | 'people' }) {
   const navigate = useNavigate();
@@ -70,15 +61,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
   const handleAiSubmit = async (input?: string | React.MouseEvent | React.KeyboardEvent) => {
     const query = typeof input === 'string' ? input : aiInput;
     if (!query.trim()) return;
-
-    const ai = getGeminiClient();
-    if (!ai) {
-      window.alert(
-        'AI features need a Gemini API key. Create a .env file in the project root with:\nGEMINI_API_KEY=your_key'
-      );
-      return;
-    }
-
+    
     setIsLoading(true);
     try {
       const prompt = `Based on the following user request, extract the relevant filter criteria for a B2B lead generation tool. 
@@ -210,14 +193,6 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
 
     if (!currentText.trim()) return;
 
-    const ai = getGeminiClient();
-    if (!ai) {
-      window.alert(
-        'AI features need a Gemini API key. Add GEMINI_API_KEY to your .env file.'
-      );
-      return;
-    }
-
     setGenerating(true);
     try {
       const prompt = `Generate a comma-separated list of 5-10 related business keywords or synonyms for a company description search based on the following input: "${currentText}". Return ONLY the comma-separated list, no other text.`;
@@ -339,7 +314,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
                       <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-100">Saved Tables</div>
                       <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
                         <FileText className="w-4 h-4 text-gray-400" />
-                        Agent Scout Starter Table
+                        WASAIBI Starter Table
                       </button>
                       <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
                         <FileText className="w-4 h-4 text-gray-400" />
@@ -766,7 +741,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
               className="flex items-center gap-2 text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1.5 rounded-md hover:bg-blue-100"
             >
               <Sparkles className="w-4 h-4" />
-              Chat with Agent Scout
+              Chat with WASAIBI
             </button>
           </div>
           <div className="flex-1 overflow-auto relative">
@@ -903,7 +878,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
           <div className="w-[350px] border-l border-gray-200 bg-white flex flex-col shrink-0">
             <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4 shrink-0">
               <div className="flex items-center gap-2 font-medium text-gray-900">
-                Agent Scout <span className="text-xs bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">Beta</span>
+                WASAIBI <span className="text-xs bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">Beta</span>
               </div>
               <button onClick={() => setIsAiOpen(false)} className="text-gray-400 hover:text-gray-600">
                 <ChevronUp className="w-4 h-4 rotate-90" />
@@ -912,7 +887,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
             
             <div className="flex-1 p-4 overflow-y-auto flex flex-col justify-end space-y-6">
               <div className="space-y-2">
-                <p className="text-gray-800 font-medium">I'm Agent Scout, your AI assistant.</p>
+                <p className="text-gray-800 font-medium">I'm WASAIBI, your AI assistant.</p>
                 <p className="text-gray-600 text-sm">Tell me what you're looking for and I'll help configure your filters and pull data from Apollo, Clearbit, ZoomInfo, LinkedIn, Hunter, Dropcontact, and Lusha.</p>
               </div>
 
@@ -1010,7 +985,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
               >
                 <div className="flex items-center gap-3">
                   <FileText className="w-4 h-4 text-gray-400" />
-                  <span className="text-sm font-medium text-gray-900">Agent Scout Starter Table</span>
+                  <span className="text-sm font-medium text-gray-900">WASAIBI Starter Table</span>
                 </div>
                 <ChevronDown className="w-4 h-4 text-gray-400 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
@@ -1055,7 +1030,7 @@ export default function FindLeads({ type = 'companies' }: { type?: 'companies' |
             <div className="w-80 border-r border-gray-200 bg-white flex flex-col shrink-0">
               <div className="p-4 border-b border-gray-200">
                 <h2 className="font-semibold text-gray-900 mb-1">Select enrichments</h2>
-                <p className="text-sm text-gray-500">Here you can begin to utilize AI and enrichments from Agent Scout's 100+ different providers.</p>
+                <p className="text-sm text-gray-500">Here you can begin to utilize AI and enrichments from WASAIBI's 100+ different providers.</p>
               </div>
               
               <div className="flex-1 overflow-y-auto p-4">

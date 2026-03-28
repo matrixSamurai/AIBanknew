@@ -5,7 +5,7 @@ export default function Resources() {
   const resources = [
     {
       title: 'Documentation',
-      description: 'Detailed guides and API references for Agent Scout.',
+      description: 'Detailed guides and API references for WASAIBI.',
       icon: BookOpen,
       link: '#',
       color: 'text-blue-600',

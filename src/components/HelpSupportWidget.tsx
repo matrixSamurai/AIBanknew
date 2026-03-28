@@ -60,7 +60,7 @@ export default function HelpSupportWidget({ isOpen, onClose, userName = "Natoshi
                 </button>
 
                 <a href="#" className="w-full bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow text-left group flex items-center justify-between">
-                  <div className="font-medium text-gray-900">Learn more at Agent Scout University</div>
+                  <div className="font-medium text-gray-900">Learn more at WASAIBI University</div>
                   <ExternalLink className="w-5 h-5 text-blue-500" />
                 </a>
 

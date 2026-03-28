@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Outlet, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { 
-  Home, Search, Radio, Send, Bot, 
+  Home, Search, Radio, Send, Bot,
   Download, Trash2, Settings, BrainCircuit, BookOpen,
-  ChevronRight, ChevronDown, Building2, Users, HelpCircle, Sparkles, X
+  ChevronRight, ChevronDown, Building2, Users, HelpCircle, Sparkles, X, Briefcase, Database
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -28,36 +28,38 @@ export default function Layout({ onLogout }: { onLogout: () => void }) {
   };
 
   const topNavItems = [
-    { path: '/dashboard', label: 'Home', icon: Home },
+    { path: '/dashboard', label: 'Command Center', icon: Home },
     { 
       path: '/find-leads', 
-      label: 'Find leads', 
+      label: 'Deal Sourcing', 
       icon: Search, 
       hasSub: true,
       subItems: [
-        { path: '/find-leads/companies', label: 'Find Companies', icon: Building2 },
-        { path: '/find-leads/people', label: 'Find People', icon: Users },
+        { path: '/find-leads/companies', label: 'Company Intelligence', icon: Building2 },
+        { path: '/find-leads/people', label: 'People Intelligence', icon: Users },
       ]
     },
-    { path: '/signals', label: 'Signals', icon: Radio },
+    { path: '/enrichment', label: 'Intelligence Lab', icon: Database },
+    { path: '/signals', label: 'Market Pulse', icon: Radio },
     { 
       path: '/gtm', 
-      label: 'GTM', 
+      label: 'Outreach Engine', 
       icon: Send, 
       hasSub: true,
       subItems: [
-        { path: '/gtm/campaigns', label: 'Campaigns', icon: Send },
+        { path: '/gtm/campaigns', label: 'Campaign Orchestrator', icon: Send },
       ]
     },
-    { path: '/agents', label: 'Wasaibi Agents', icon: Bot },
+    { path: '/portfolio', label: 'Asset Management', icon: Briefcase },
+    { path: '/agents', label: 'AI Analysts', icon: Bot },
   ];
 
   const bottomNavItems = [
-    { path: '/exports', label: 'Exports', icon: Download },
-    { path: '/trash', label: 'Trash', icon: Trash2 },
-    { path: '/settings', label: 'Settings', icon: Settings },
-    { path: '/ai-context', label: 'AI context', icon: BrainCircuit },
-    { path: '/resources', label: 'Resources', icon: BookOpen, hasSub: true },
+    { path: '/exports', label: 'Data Exports', icon: Download },
+    { path: '/trash', label: 'Archive', icon: Trash2 },
+    { path: '/settings', label: 'Configuration', icon: Settings },
+    { path: '/ai-context', label: 'Knowledge Base', icon: BrainCircuit },
+    { path: '/resources', label: 'Library', icon: BookOpen, hasSub: true },
   ];
 
   return (
@@ -69,7 +71,7 @@ export default function Layout({ onLogout }: { onLogout: () => void }) {
             <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-bold text-white">
               W
             </div>
-            <span className="font-semibold text-gray-900 tracking-wide">Agent Scout</span>
+            <span className="font-semibold text-gray-900 tracking-wide">WASAIBI</span>
           </div>
 
           <nav className="space-y-0.5 px-3 mt-4">
